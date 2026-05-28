@@ -1,0 +1,57 @@
+#!/bin/bash
+#
+# WeChat + Kimi Code 快速启动器
+# 双击即可在终端中启动服务
+#
+
+# 获取用户目录
+USER_HOME="$HOME"
+WECLAW_BIN="$USER_HOME/.local/bin/weclaw"
+
+# 检查 weclaw 是否存在
+if [ ! -f "$WECLAW_BIN" ]; then
+    osascript -e 'display alert "错误" message "未找到 weclaw，请先安装"'
+    exit 1
+fi
+
+# 检查是否已在运行
+if "$WECLAW_BIN" status >/dev/null 2>&1; then
+    # 已在运行，询问要做什么
+    choice=$(osascript << 'APPLESCRIPT'
+set btn to button returned of (display dialog "WeClaw 已在运行中" buttons {"查看日志", "停止服务", "取消"} default button "查看日志" with icon note)
+return btn
+APPLESCRIPT
+    )
+    
+    case "$choice" in
+        "查看日志")
+            osascript << 'APPLESCRIPT'
+tell application "Terminal"
+    do script "tail -f ~/.weclaw/weclaw.log"
+    activate
+end tell
+APPLESCRIPT
+            ;;
+        "停止服务")
+            "$WECLAW_BIN" stop
+            osascript -e 'display notification "WeClaw 已停止" with title "微信Kimi"'
+            ;;
+        *)
+            exit 0
+            ;;
+    esac
+else
+    # 未运行，启动服务
+    osascript << 'APPLESCRIPT'
+tell application "Terminal"
+    do script "echo '🚀 正在启动 WeClaw (微信 + Kimi Code)...'; ~/.local/bin/wechat-kimi start; echo ''; echo '服务已启动，可以关闭此窗口'; echo '日志: tail -f ~/.weclaw/weclaw.log'"
+    activate
+end tell
+APPLESCRIPT
+    
+    # 显示启动通知
+    sleep 2
+    if "$WECLAW_BIN" status >/dev/null 2>&1; then
+        osascript -e 'display notification "微信Kimi 启动成功！" with title "WeClaw" subtitle "可以在微信里发消息了"'
+    fi
+fi

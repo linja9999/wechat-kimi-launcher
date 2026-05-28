@@ -1,0 +1,12 @@
+#!/bin/bash
+#
+# WeChat + Kimi Code 启动器 - macOS App 入口
+#
+
+# 打开终端并运行启动器
+osascript << 'APPLESCRIPT'
+tell application "Terminal"
+    do script "~/.local/bin/wechat-kimi start; echo ''; echo '按回车关闭窗口...'; read"
+    activate
+end tell
+APPLESCRIPT
