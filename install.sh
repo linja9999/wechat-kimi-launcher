@@ -78,7 +78,7 @@ echo ""
 echo -e "${BLUE}📦 安装启动器...${NC}"
 
 LAUNCHER_BIN="$HOME/.local/bin/wechat-kimi"
-LAUNCHER_URL="https://raw.githubusercontent.com/YOUR_USERNAME/wechat-kimi-launcher/main/bin/wechat-kimi"
+LAUNCHER_URL="https://raw.githubusercontent.com/linja9999/wechat-kimi-launcher/main/bin/wechat-kimi"
 
 curl -fsSL "$LAUNCHER_URL" -o "$LAUNCHER_BIN" 2>/dev/null || {
     echo -e "${YELLOW}⚠️  网络下载失败，使用本地版本${NC}"
